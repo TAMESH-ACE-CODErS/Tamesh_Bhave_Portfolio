@@ -1,0 +1,50 @@
+I want to create a portfolio i want it to be 3d picture of me so using ai i will create a 3d image/model using a 2d picture and host it on vercel (final goal). So the website should scream confidence , capability , dark architect , possibilities , in future i would add more of my project , generate text that aligns my goal , let the website be proof of my work and proof my projects , it would be linked to my GitHub,leetcode ,social media ,etc ,  projects , about me , my hobbies , my interest, my resume , my contact , let there be super dark theme and super crazy animations , let there be an introductory reel about myself that would get me hired , clients , work , business , trust and let my portfolio start with an introductory reel dark architects.
+
+My interests + My hobbies : cooking , gym , fitness , dieting, planning , reading , journaling  , tracking , podcast , productivity mindset, sketching , drawing , optimisation, efficiency. , studying , learning skills, psychology , 
+ 
+my tech skills : OpenCV, numpy, python , html , css, js, mern , Django ,fastapi,  flask(for future) , scikit-learn, Pandas ,python , dsa leetcode 150+ question solved , claude cli , opencode cli, .mcp setup, skills setup, live vercel projects. Free lancing , 
+
+my otherskills: prompt engineering, aeo , seo , geo ,communication  , problem solving , soft skills , basic - aptitude, SALES( Tried cold calling ), market research , participated in hackathons, esummit - IIT Bombay 8th rank IN 100+ .
+
+my tools: vscode , GitHub , leetcode 150+question solved ,codechef ONLY FOR QUIZES IN FREE TIME FOR MY FUNNELS IN JOB,(  , euler.com, hackerank , hackerearth ,topcoders , etc not grinding at all just account is there in these)
+
+my social media handles:  social media (professional: linked in , peerlist, producthunt , dev.to, stackoverflow, hashnode,...etc   )
+
+Let this portfolio be ultra impressive as it should show and throw dark architect vibes and show that i am a good - advance frontend engineer , 
+
+In future i would be learning fde (forward deployment engineering ), mlops, devops, etc skills that are in high demand in the industries ,  earlier it was data science , ml so i learned/know like basic and ideas like regression ,  data analytics
+
+projects and freelancing : (website are more ahead , i will give you links of the demo , )
+
+How this website look and what it is conveying visitor:
+1> DARK THEME ALTHOUGH THERE is a button for swithching to light mode there should be 2 skippable reel that should be heavily animated and convey the message that i am a dark architect, add one sound effect that would run, THE REEL SHOULD PLAY WHENEVER THE USER IS LOADING MY WEBSITE OR CHANGING BETWEEN DARK THEME OR LIGHT THEME 
+2> let it always play the websites with animations (slow ) of git hub and social medias and whenever user taps or hover the current data would be pulled out (example if user hovers or taps  over GitHub icon which is  in animation it would   show latest heatmap along with commit if user taps again it would take it to my main page ,so for linked in, product hunt , peerlist , dev.to , hackerrank , code chef etc) , 
+3> let there be also same for the technology too but they would be taken their download page or docs page. 
+4> i will add some excel sheet too, so that user can contact to me , 
+5>I would add quotes and comment section so people or me post quote ( if there is anything inappropriate i would delete it too)
+6> let first be reel then my image , if some taps my image the model (FACE model ) will pop to the side with an animation ( there should be prompt ) , if a user hovers over the coloured 3d model they would see the the raw.
+7> if some one taps that face model my body model would come out there will be different poses so people can scroll and the with every scroll my figure would also (rotate in future i would add animations like waving and salute , if someone scrolls too fast it would jump down where the website ends) and do something immersive and something interactive ,let user be immerse in it 
+8> let my name  be in bold and times new roman and everything in a script that screams power , confidence  ,Competence , 
+9> let there be switch animation like when it is transferred to light theme let there be a button and an animation of that button and a reel and same vice versa. 
+10> let the font be calibration too and main headings we dont want it to be crowded we want important headings like social medias( everything about social media, Contacting me )	, achivements (all certificates , photos of last clients , photos of me and client and working , satisfied client etc ) , work (like products that i have build , my resume ,  my working , my solution , freelancing , my work , my codes etc) , (rename everything and make it better , instead add what is neccessary , with better naming and style ,font and colour ) , since i read books i would make book section (integrate it somewhere, where i post the book cover and book info and status what i read  and what is in progress )	
+
+11> There would be book sections 
+
+
+the way it should render :
+
+	1> It should start with reel a dark mode of the reel ,( i have created a 3d model of my face (2 models both gemotry and textured) and in future i would create body model 3d model of myself too , so if someone hovers on my 3d face model they would see the grey model around the cursor if someone tapped  , on my face my full body would appear and as the user scrolls a version of me rotates with different poses on every scrolls   )
+	2>there would be my image (that would flip in 2 - 3 sec (like there are some picture of me ) , if some taps my face , a face 3d model would pop out , hovering over it shows raw version (only around cursor like 3cm radius) of it 
+	3>if someone taps on my face model , a 3d body model pops out and will be there till i scroll down IT ROTES CLOCK WISE if user scrolls up it would be moving anti clockwise , tapping on it loads my 3d model only like a pop out window and there would be 3 tabs photos , face 3d model and body 3d model user can choose and rotate there only 
+	4> let there be my Name as TAMESH BHAVE with question mark hovering over it explains meaning , let my name load in Greek while it transitions / animates  differently in hindi then English then marathi and English then Sanskrit then (any random language everytime ) then hindi again  , only my name  and one line like age , btech cse , developer , Designer , entrepreneur , achiever , (words that signal achievements) etc  scrolls to right to left  , while this goes below my name  ,etc  ,
+	5> Let there be certificate section where i will upload my certificates , offer letters , achievement , create a folder and i will just put it there in src folder , it would be like infinite loop where if user taps on it it would open it and there would be captions too , and date issued (in a nice script)	
+	6> i have created multiple images of myself with and without backgrounds use these assets appropriately while creating animations and my portfolio photos and favicon and create good portfolio
+
+
+
+Note : i have attached link.txt also so that every link is used and icons are made for each platforms , also make platforms for each libraries and technologies that are used earlier, and a link if the user taps it would take it to the website , i have attached my dark architect photo that i use everywhere ( me in dark cloth and in dark background with ear studs - ( i have attached both with and without backgrounds) )
+
+	In future i would be learning more and creating more websites and more GitHub repos so let the user and i would be constantly upgrading the website
+
+
+create a prompt for opencode - plan mode for it 

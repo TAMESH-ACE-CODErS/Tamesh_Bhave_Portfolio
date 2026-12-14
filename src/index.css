@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050507;
+  --bg-elev: #0b0b12;
+  --surface: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eceae6;
+  --muted: #9a97a3;
+  --accent: #c8a15a;
+  --accent-soft: rgba(200, 161, 90, 0.14);
+  --card: #0e0e15;
+  --nav-bg: rgba(5, 5, 7, 0.72);
+  --beam: rgba(200, 161, 90, 0.55);
+  --overlay: rgba(5, 5, 7, 0.72);
+  --silver: #c9c6bd;
+  --silver-dim: rgba(201, 198, 189, 0.28);
+  --onyx: #0a0a10;
+  --ink: #eceae6;
+  --metal: #c9c6bd;
+  --cobalt: #8fa6c4;
+  --badge-bg: linear-gradient(145deg, #15151f 0%, #08080d 100%);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --shine: rgba(255, 255, 255, 0.38);
+}
+
+[data-theme='light'] {
+  /* PURE AQUA GREEN / TURQUOISE: luminous oceanic surfaces, rich teal accents. */
+  --bg: #e6faf5;
+  --bg-elev: #ccfbf1;
+  --surface: rgba(13, 148, 136, 0.08);
+  --border: rgba(15, 118, 110, 0.20);
+  --text: #0b2523;
+  --muted: #115e59;
+  --accent: #0f766e;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --card: #f4fbf9;
+  --nav-bg: rgba(230, 250, 245, 0.86);
+  --beam: rgba(45, 212, 191, 0.28);
+  --overlay: rgba(11, 37, 35, 0.38);
+  --silver: #0d9488;
+  --silver-dim: rgba(15, 118, 110, 0.22);
+  --onyx: #dff5f0;
+  --ink: #0b2523;
+  --metal: #14b8a6;
+  --cobalt: #0f766e;
+  --badge-bg: linear-gradient(145deg, #f4fbf9 0%, #ccfbf1 100%);
+  --shadow: 0 18px 44px rgba(13, 148, 136, 0.12);
+  --shine: rgba(45, 212, 191, 0.28);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Calibri', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  [data-theme='light'] body {
+    /* Aqua mineral wash + faint ledger grid. */
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.20), transparent 28%),
+      radial-gradient(circle at 88% 18%, rgba(13, 148, 136, 0.14), transparent 30%),
+      radial-gradient(circle at 50% 100%, rgba(20, 184, 166, 0.16), transparent 35%),
+      radial-gradient(rgba(15, 118, 110, 0.06) 0.6px, transparent 0.6px);
+    background-size: auto, auto, auto, 18px 18px;
+    background-attachment: fixed;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+}
+
+@layer base {
+  [data-theme='light'] input,
+  [data-theme='light'] textarea {
+    background-color: #f4fbf9;
+    color: #0b2523;
+    border-color: rgba(15, 118, 110, 0.24) !important;
+  }
+  [data-theme='light'] input::placeholder,
+  [data-theme='light'] textarea::placeholder { color: #2f6f67; }
+  [data-theme='light'] select,
+  [data-theme='light'] option { background-color: #f4fbf9; color: #0b2523; }
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 60s linear infinite; }
+
+@keyframes reel-scan { 0% { transform: translateY(-20%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(120%); opacity: 0; } }
+.animate-reel-scan { animation: reel-scan 2.6s ease-in-out infinite; }
+
+/* Recurring shine wave across the bottom social dock. */
+@keyframes social-shine {
+  0% { transform: translateX(-180%) skewX(-18deg); opacity: 0; }
+  8% { opacity: 1; }
+  38% { transform: translateX(760%) skewX(-18deg); opacity: 0; }
+  100% { transform: translateX(760%) skewX(-18deg); opacity: 0; }
+}
+
+.social-dock { background: var(--nav-bg); border-color: var(--border); box-shadow: var(--shadow); scrollbar-width: none; }
+.social-dock::-webkit-scrollbar { display: none; }
+.social-dock-shine {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 18%;
+  background: linear-gradient(100deg, transparent 0%, var(--shine) 45%, rgba(255,255,255,0.5) 50%, var(--shine) 55%, transparent 100%);
+  pointer-events: none;
+  animation: social-shine 5.8s ease-in-out infinite;
+}
+
+/* Spotlight CTA: continuous diagonal wave of light (GPU transform/opacity only). */
+@keyframes lightWaveSweep {
+  0% { transform: translate3d(-220%, 0, 0) skewX(-18deg); opacity: 0; }
+  12% { opacity: 1; }
+  58% { opacity: 0.85; }
+  72%, 100% { transform: translate3d(340%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+.cta-light-wave {
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.35) 38%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0.35) 62%, transparent 100%);
+  mix-blend-mode: soft-light;
+  animation: lightWaveSweep 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Left-to-right laser stream under the hero portrait. */
+@keyframes laserStream {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0%, 0, 0); }
+}
+.laser-stream {
+  animation: laserStream 30s linear infinite;
+  will-change: transform;
+}
+
+/* Metallic silver sheen for quote author names. */
+.author-sheen {
+  background: linear-gradient(100deg, #94a3b8 0%, #f1f5f9 40%, #cbd5e1 55%, #e2e8f0 70%, #94a3b8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme='light'] .author-sheen {
+  background: linear-gradient(100deg, #334155 0%, #0f766e 40%, #475569 60%, #b45309 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Architectural brick wall: hairline hover sweep + diagonal-hatched side rails. */
+.brick-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(212, 175, 55, 0.18) 48%, rgba(245, 208, 118, 0.10) 55%, transparent 68%);
+  background-size: 250% 100%;
+  background-position: 160% 0;
+  transition: background-position 700ms ease;
+}
+.brick-sweep:hover::after,
+.brick-sweep:focus-within::after { background-position: -60% 0; }
+[data-theme='light'] .brick-sweep::after {
+  background: linear-gradient(105deg, transparent 32%, rgba(15, 118, 110, 0.16) 48%, rgba(180, 83, 9, 0.08) 55%, transparent 68%);
+  background-size: 250% 100%;
+}
+.brick-rail {
+  background-image: repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.20) 0 1px, transparent 1px 7px);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+[data-theme='light'] .brick-rail {
+  background-image: repeating-linear-gradient(-45deg, rgba(15, 118, 110, 0.18) 0 1px, transparent 1px 7px);
+}
+
+@layer utilities {
+  /* Editorial primitives — hairlines instead of boxed cards. */
+  .rule-t { border-top: 1px solid var(--border); }
+  .folio { font-family: 'Space Grotesk', Calibri, sans-serif; font-size: 10px; letter-spacing: 0.34em; text-transform: uppercase; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-reel-scan, .social-dock-shine, .cta-light-wave, .laser-stream { animation: none; }
+  /* Past-works favicon badge + live preview: no transitions under reduced motion. */
+  .site-favicon-badge, .site-preview-frame { transition: none !important; animation: none !important; }
+}

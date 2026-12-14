@@ -1,0 +1,38 @@
+# Tamesh Bhave — DARK APEX
+
+TAMESH BHAVE is a 21-year-old B.Tech CSE student (VIT-AP), full-stack & applied AI developer, designer, freelance agency founder, and entrepreneur.
+
+## Identity
+- Name: Tamesh Bhave
+- Age: 21
+- Degree: B.Tech Computer Science (VIT-AP)
+- Focus: Full-Stack Engineering, Applied AI / Computer Vision, Design, Entrepreneurship.
+
+## Contact
+- Primary Email: tameshbhave1@gmail.com
+- Secondary Email: tameshbhave@gmail.com
+- WhatsApp: +91 7020536632
+- wa.me: https://wa.me/917020536632
+
+## Socials
+- GitHub: https://github.com/TAMESH-ACE-CODErS
+- LinkedIn: https://www.linkedin.com/in/tamesh-bhave-6110bb321/
+- YouTube: https://www.youtube.com/@tameshbhave
+- Substack: https://substack.com/@tameshbhave
+- Dev.to: https://dev.to/tameshbhave1
+- Instagram: https://www.instagram.com/tameshbhave01/
+
+## Live Work
+- Aurel (Ultra-Premium Cafe Demo): https://aurel-pink.vercel.app/
+- Sacred Circle (Client Website): https://sacred-circle-six.vercel.app/
+- PulseGym (Fitness Demo): https://gym-demo-lilac-psi.vercel.app/
+
+## Tech
+Python, OpenCV, NumPy, Pandas, Scikit-Learn, FastAPI, Django, Flask, React/MERN, AI agent workflows (Claude CLI, OpenCode CLI, MCP, Agent Skills).
+
+## Achievements
+- E-Summit IIT Bombay — Top 8 rank out of 100+ teams
+- 150+ LeetCode DSA problems solved
+
+## Site
+This portfolio is an interactive, 3D architectural experience built with React, Three.js, Web Audio API and Framer Motion.
