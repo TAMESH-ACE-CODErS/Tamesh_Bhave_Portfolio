@@ -1,40 +1,131 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FUTURE_BADGES, PROJECTS, TECH_GROUPS, type Project, type TechItem } from '../../data/portfolioData';
-import type { SkillRow } from '../../lib/types';
+import type { ProjectRow, SkillRow } from '../../lib/types';
 import TechStackDock from './TechStackDock';
 import GitHubPanel from './GitHubPanel';
 import ResumeViewer from './ResumeViewer';
+import SiteFavicon, { hostnameOf } from './SiteFavicon';
+import LivePreview, { type PreviewAlign } from './LivePreview';
 import { SkillMark } from '../../components/ui/MarkRegistry';
 import Modal from '../../components/ui/Modal';
 import { useSheetTab } from '../../hooks/useSheetsDatabase';
 
-function ProjectCard({ project }: { project: Project }) {
+const PREVIEW_OPEN_MS = 120;
+const PREVIEW_CLOSE_MS = 250;
+
+function canHoverPreview(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  );
+}
+
+function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [placement, setPlacement] = useState<'above' | 'below'>('above');
+  const anchorRef = useRef<HTMLAnchorElement | null>(null);
+  const openTimer = useRef<number | null>(null);
+  const closeTimer = useRef<number | null>(null);
+
+  const clearTimers = () => {
+    if (openTimer.current !== null) window.clearTimeout(openTimer.current);
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    openTimer.current = null;
+    closeTimer.current = null;
+  };
+
+  useEffect(() => clearTimers, []);
+
+  const openPreview = () => {
+    if (!canHoverPreview()) return;
+    // Place the preview below when the card sits near the top of the
+    // viewport, so the 220px-tall frame is never clipped off-screen.
+    const rect = anchorRef.current?.getBoundingClientRect();
+    if (rect) setPlacement(rect.top < 300 ? 'below' : 'above');
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+    if (previewOpen) return;
+    openTimer.current = window.setTimeout(() => setPreviewOpen(true), PREVIEW_OPEN_MS);
+  };
+
+  const closePreview = () => {
+    if (openTimer.current !== null) window.clearTimeout(openTimer.current);
+    openTimer.current = null;
+    closeTimer.current = window.setTimeout(() => setPreviewOpen(false), PREVIEW_CLOSE_MS);
+  };
+
+  const col = index % 3;
+  const align: PreviewAlign = col === 0 ? 'left' : col === 2 ? 'right' : 'center';
+
   return (
     <motion.a
+      ref={anchorRef}
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group -mx-3 flex flex-col gap-3 rounded-sm border-t border-[color:var(--border)] px-3 py-6 transition-colors duration-300 hover:border-[color:var(--accent)] hover:bg-[var(--surface)]"
-      whileHover={{ y: -6 }}
+      initial="rest"
+      animate="rest"
+      whileHover="hover"
+      className="group relative -mx-3 flex flex-col gap-3 rounded-sm border-t border-[color:var(--border)] px-3 py-6 transition-colors duration-300 hover:border-[color:var(--accent)] hover:bg-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      style={{ zIndex: previewOpen ? 30 : undefined }}
       whileTap={{ scale: 0.98 }}
+      onMouseEnter={openPreview}
+      onMouseLeave={closePreview}
+      onFocus={openPreview}
+      onBlur={closePreview}
     >
-      <div className="flex items-center justify-between gap-4">
-        <h3 className="font-display text-2xl transition-colors duration-300 group-hover:text-[var(--accent)]" style={{ color: 'var(--text)' }}>
-          {project.name}
-        </h3>
-        <span className="text-xs" style={{ color: 'var(--muted)' }}>
-          {project.tagline}
+      <div className="flex items-start gap-2.5">
+        <span className="mt-1">
+          <SiteFavicon url={project.url} name={project.name} />
         </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-display text-2xl leading-[1.08] transition-colors duration-300 group-hover:text-[var(--accent)]" style={{ color: 'var(--text)' }}>
+            {project.name}
+          </h3>
+          <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
+            {project.tagline}
+          </p>
+        </div>
       </div>
       <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
         {project.description}
       </p>
+      {project.tags && project.tags.length > 0 && (
+        <span className="flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-[0.12em]"
+              style={{ borderColor: 'var(--border)', color: 'var(--muted)', background: 'var(--surface)' }}
+            >
+              {tag}
+            </span>
+          ))}
+        </span>
+      )}
       <span className="mt-2 text-xs tracking-widest uppercase transition-transform duration-300 group-hover:translate-x-1" style={{ color: 'var(--accent)' }}>
         Visit live site ↗
       </span>
+      <AnimatePresence>
+        {previewOpen && <LivePreview key="preview" project={project} align={align} placement={placement} />}
+      </AnimatePresence>
+      <span className="sr-only">Live preview on hover: {hostnameOf(project.url)}</span>
     </motion.a>
   );
+}
+
+function sheetProjectToItem(row: ProjectRow): Project {
+  return {
+    id: row.id || hostnameOf(row.url),
+    name: row.name,
+    url: row.url,
+    tagline: row.tagline || '',
+    description: row.description || `${row.name} — synced live from the Past_Works sheet tab.`,
+    accent: row.accent || 'var(--accent)',
+    tags: row.tags && row.tags.length ? row.tags : undefined,
+  };
 }
 
 type SkillInfo = TechItem & { group: string };
@@ -64,8 +155,18 @@ export default function WorkShowcase() {
   const [selectedSkill, setSelectedSkill] = useState<SkillInfo | null>(null);
   const { rows: techSkillRows } = useSheetTab('Tech_Skills');
   const { rows: nonTechSkillRows } = useSheetTab('Non_Tech_Skills');
+  const { rows: pastWorkRows } = useSheetTab('Past_Works');
 
-  const projects = PROJECTS;
+  // Static PROJECTS render immediately (0ms); sheet Past_Works rows are
+  // appended when present, deduped by hostname so nothing renders twice.
+  const projects = useMemo(() => {
+    if (!pastWorkRows?.length) return PROJECTS;
+    const staticHosts = new Set(PROJECTS.map((p) => hostnameOf(p.url).toLowerCase()));
+    const live = pastWorkRows
+      .filter((row) => !staticHosts.has(hostnameOf(row.url).toLowerCase()))
+      .map(sheetProjectToItem);
+    return live.length ? [...PROJECTS, ...live] : PROJECTS;
+  }, [pastWorkRows]);
 
   const skillGroups = useMemo(() => {
     const existing = new Set(TECH_GROUPS.flatMap((g) => g.items.map((item) => item.label.toLowerCase())));
@@ -95,6 +196,8 @@ export default function WorkShowcase() {
       'aptitude': 'what is aptitude skill and how to improve logical and quantitative aptitude',
       'time & planning systems': 'what is time management and planning system and how to build one',
       'aeo / seo / geo & prompt engineering': 'what is SEO AEO GEO and prompt engineering and how to use them effectively',
+      'mentorship': 'what is mentorship and how to mentor and guide juniors effectively',
+      'guide': 'what is a guide and how to create clear step-by-step guides that people can follow',
     };
     const query = map[q] || `what is ${label} and how to apply it in professional work`;
     return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
@@ -125,8 +228,8 @@ export default function WorkShowcase() {
       </div>
 
       <div className="grid md:grid-cols-3 gap-x-10 gap-y-2">
-        {projects.map((p) => (
-          <ProjectCard key={p.name + p.url} project={p} />
+        {projects.map((p, i) => (
+          <ProjectCard key={p.name + p.url} project={p} index={i} />
         ))}
       </div>
 
@@ -153,7 +256,12 @@ export default function WorkShowcase() {
                         onBlur={() => setHoveredSkill((cur) => (cur === item.label ? null : cur))}
                         onClick={() => {
                           if (nonTech) {
-                            window.open(googleSkillUrl(item.label), '_blank', 'noopener,noreferrer');
+                            // Honour an explicit proof/notes/inquire link when
+                            // present (static '#contact' falls through to the
+                            // explanation search, consistent with siblings).
+                            const href = (item.href || '').trim();
+                            const target = /^https?:\/\//i.test(href) ? href : googleSkillUrl(item.label);
+                            window.open(target, '_blank', 'noopener,noreferrer');
                             return;
                           }
                           setSelectedSkill({ ...item, group: g.group });

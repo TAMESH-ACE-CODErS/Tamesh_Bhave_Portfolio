@@ -229,6 +229,10 @@ const GLYPHS: Record<string, ReactNode> = {
   aptitude: <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4h7l3 3v13H7z"/><path d="M14 4v3h3M9.5 13.5 11 15l3.5-4"/></g>,
   planning: <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M12 7v5l3 2"/></g>,
   seo: <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="7.5"/><path d="M3 12h18M12 4.5c2.5 2 4 4.5 4 7.5s-1.5 5.5-4 7.5c-2.5-2-4-4.5-4-7.5s1.5-5.5 4-7.5Z"/></g>,
+  // Lucide "users" path data — Mentorship
+  mentorship: <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g>,
+  // Lucide "compass" path data — Guide
+  guide: <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z"/></g>,
 };
 
 const NON_TECH_COLORS: Record<string, string> = {
@@ -240,6 +244,8 @@ const NON_TECH_COLORS: Record<string, string> = {
   aptitude: '#8b5cf6',
   planning: '#06b6d4',
   seo: '#f97316',
+  mentorship: '#a78bfa',
+  guide: '#2dd4bf',
 };
 
 const TECH_IDS = new Set(['python','ponytail','opencv','numpy','pandas','sklearn','fastapi','django','flask','react','html5','css3','javascript','typescript','mongodb','postgresql','tailwind','git','github','githubactions','vscode','vercel','claude','opencode','mcp','agentskills','docker','linux','bash','postman','playwright','threejs','framermotion','webaudio']);

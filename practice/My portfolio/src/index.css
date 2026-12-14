@@ -188,4 +188,6 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-marquee, .animate-reel-scan, .social-dock-shine, .cta-light-wave, .laser-stream { animation: none; }
+  /* Past-works favicon badge + live preview: no transitions under reduced motion. */
+  .site-favicon-badge, .site-preview-frame { transition: none !important; animation: none !important; }
 }

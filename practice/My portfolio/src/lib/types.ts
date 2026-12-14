@@ -27,7 +27,19 @@ export type SheetTab =
   | 'Books'
   | 'Hobbies_Interests'
   | 'Tech_Skills'
-  | 'Non_Tech_Skills';
+  | 'Non_Tech_Skills'
+  | 'Past_Works';
+
+/** Row of the optional `Past_Works` tab (front-end pre-wired; static PROJECTS render first). */
+export interface ProjectRow {
+  id?: string;
+  name: string;
+  url: string;
+  tagline?: string;
+  description?: string;
+  accent?: string;
+  tags?: string[];
+}
 
 export interface QuoteRow {
   id?: string;

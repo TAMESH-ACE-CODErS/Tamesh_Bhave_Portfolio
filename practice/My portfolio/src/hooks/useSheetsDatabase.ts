@@ -3,6 +3,7 @@ import { SHEETS_API_URL, SHEETS_WRITE_TOKEN } from '../data/portfolioData';
 import type {
   BookRow,
   InquireRow,
+  ProjectRow,
   QuoteRow,
   SanctuaryLogRow,
   SheetTab,
@@ -19,9 +20,10 @@ type SheetData = {
   Hobbies_Interests: SanctuaryLogRow[];
   Tech_Skills: SkillRow[];
   Non_Tech_Skills: SkillRow[];
+  Past_Works: ProjectRow[];
 };
 
-const TABS: SheetTab[] = ['Inquire', 'Quotes', 'Books', 'Hobbies_Interests', 'Tech_Skills', 'Non_Tech_Skills'];
+const TABS: SheetTab[] = ['Inquire', 'Quotes', 'Books', 'Hobbies_Interests', 'Tech_Skills', 'Non_Tech_Skills', 'Past_Works'];
 const CACHE_KEY = 'tamesh_sheets_db_v2';
 const LEGACY_CACHE_KEYS = ['tamesh_sheets_db_v1'];
 const SESSION_KEY = 'tamesh_sheets_session_ts';
@@ -37,6 +39,7 @@ const EMPTY: SheetData = {
   Hobbies_Interests: [],
   Tech_Skills: [],
   Non_Tech_Skills: [],
+  Past_Works: [],
 };
 
 let memory: { at: number; data: SheetData; source: 'cache' | 'sheets' | 'fallback' } | null = null;
@@ -66,6 +69,8 @@ function readCache(): { at: number; data: SheetData } | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as { at: number; data: SheetData };
     if (!parsed?.at || !parsed?.data) return null;
+    // Older caches predate the Past_Works tab — fill it so readers never see undefined.
+    parsed.data.Past_Works = parsed.data.Past_Works || [];
     return parsed;
   } catch { return null; }
 }
@@ -215,6 +220,22 @@ function mapSkills(rows: Row[]): SkillRow[] {
   }).filter((s) => s.name.length > 0);
 }
 
+function mapProjects(rows: Row[]): ProjectRow[] {
+  return rows.map((r, i) => {
+    const n = normalizeRow(r);
+    const rawTags = asText(n.tags || n.tech || n.stack);
+    return {
+      id: asText(n.id || `p-${i}`),
+      name: asText(n.name || n.title || n.project),
+      url: asText(n.url || n.link || n.href || n.website_url),
+      tagline: asText(n.tagline || n.subtitle || n.category),
+      description: asText(n.description || n.details || n.desc),
+      accent: asText(n.accent || n.color),
+      tags: rawTags ? rawTags.split(/[,;|]/).map((t) => t.trim()).filter(Boolean) : [],
+    };
+  }).filter((p) => p.name.length > 0 && p.url.length > 0);
+}
+
 function mapInquire(rows: Row[]): InquireRow[] {
   return rows.map((r, i) => {
     const n = normalizeRow(r);
@@ -241,6 +262,9 @@ function coerceData(input: Partial<Record<SheetTab, Row[]>>): SheetData {
     Hobbies_Interests: mapInterests(input.Hobbies_Interests || []),
     Tech_Skills: mapSkills(input.Tech_Skills || []),
     Non_Tech_Skills: mapSkills(input.Non_Tech_Skills || []),
+    // Absent on the deployed Sheet until a Past_Works tab is added + Apps
+    // Script redeployed — mapProjects([]) keeps the static PROJECTS rendering.
+    Past_Works: mapProjects(input.Past_Works || []),
   };
 }
 

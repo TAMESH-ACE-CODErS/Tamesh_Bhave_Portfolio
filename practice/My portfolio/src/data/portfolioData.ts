@@ -65,14 +65,23 @@ export interface Project {
   tagline: string;
   description: string;
   accent: string;
+  /** Tech-stack chips rendered under the description. */
+  tags?: string[];
+  /**
+   * True when the site blocks iframe embedding (e.g. X-Frame-Options /
+   * Vercel Deployment Protection). The hover preview then shows the
+   * graceful fallback card instead of mounting a doomed iframe.
+   */
+  embedBlocked?: boolean;
 }
 
 export const PROJECTS: Project[] = [
-  { id: 'aurel', name: 'Aurel - Ultra-Premium Cafe Demo', url: 'https://aurel-pink.vercel.app/', tagline: '3D model + immersive commerce', description: 'Immersive ultra-premium cafe experience with real-time 3D presentation.', accent: '#e879a9' },
-  { id: 'sacred-circle', name: 'Sacred Circle - Client Website', url: 'https://sacred-circle-six.vercel.app/', tagline: 'Client launch site', description: 'Production client website delivered end to end.', accent: '#8f7bd8' },
-  { id: 'pulsegym', name: 'PulseGym - Fitness Demo Website', url: 'https://gym-demo-lilac-psi.vercel.app/', tagline: 'Fitness demo build', description: 'High-energy fitness studio demo with booking-style UI.', accent: '#5aa9e6' },
-  { id: 'shaanvi', name: 'Shaanvi Aanand Tiwari - Custom Portfolio', url: 'https://shaanvi-aanand-tiwari-portfolio.vercel.app', tagline: 'Collaboration', description: 'Custom creative portfolio collaboration.', accent: '#f0a35e' },
-  { id: 'pratham', name: 'Pratham Telang - Portfolio Collaboration', url: 'https://prathamtelang-portfolio.vercel.app/', tagline: 'Collaboration', description: 'Technical collaboration on personal portfolio stack.', accent: '#57b57d' },
+  { id: 'aurel', name: 'Aurel - Ultra-Premium Cafe Demo', url: 'https://aurel-pink.vercel.app/', tagline: '3D model + immersive commerce', description: 'Immersive ultra-premium cafe experience with real-time 3D presentation.', accent: '#e879a9', tags: ['React', 'TypeScript', 'Three.js', 'Framer Motion'] },
+  { id: 'sacred-circle', name: 'Sacred Circle - Client Website', url: 'https://sacred-circle-six.vercel.app/', tagline: 'Client launch site', description: 'Production client website delivered end to end.', accent: '#8f7bd8', tags: ['React', 'TypeScript', 'Tailwind CSS'] },
+  { id: 'pulsegym', name: 'PulseGym - Fitness Demo Website', url: 'https://gym-demo-lilac-psi.vercel.app/', tagline: 'Fitness demo build', description: 'High-energy fitness studio demo with booking-style UI.', accent: '#5aa9e6', tags: ['React', 'TypeScript', 'Tailwind CSS'] },
+  { id: 'shaanvi', name: 'Shaanvi Aanand Tiwari - Custom Portfolio', url: 'https://shaanvi-aanand-tiwari-portfolio.vercel.app', tagline: 'Collaboration', description: 'Custom creative portfolio collaboration.', accent: '#f0a35e', tags: ['React', 'TypeScript', 'Framer Motion'] },
+  { id: 'pratham', name: 'Pratham Telang - Portfolio Collaboration', url: 'https://prathamtelang-portfolio.vercel.app/', tagline: 'Collaboration', description: 'Technical collaboration on personal portfolio stack.', accent: '#57b57d', tags: ['React', 'TypeScript', 'Tailwind CSS'] },
+  { id: 'automation-demo', name: 'Automation Demo — AI Business Workflow Automation', url: 'https://automation-demo-git-main-tas-projects-d88d4624.vercel.app/', tagline: 'Erster Mond · Workflow Automation Demo', description: 'Live order, inquiry & payment reconciliation demo (Relay) with exception queues, UPI settlement and an ROI calculator — an applied-AI business workflow build for Erster Mond.', accent: '#2dd4bf', tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Radix UI', 'Lucide'], embedBlocked: true },
 ];
 
 export interface TechItem {
@@ -129,6 +138,8 @@ export const TECH_GROUPS: TechGroup[] = [
     { label: 'Aptitude', href: '#contact', icon: 'aptitude', description: 'Core reasoning ability across logic, patterns, and quantitative thinking.', usage: 'Production use case: aptitude strength to learn fast, reason clearly, and perform under pressure.', proof: 'Supports competitive problem-solving and technical execution.' },
     { label: 'Time & Planning Systems', href: '#contact', icon: 'planning', description: 'Planning systems for consistent output and high-velocity execution.', usage: 'Production use case: structured planning/time-blocking to balance building, learning, fitness, and delivery.', proof: 'Visible in disciplined multi-project shipping and daily execution habits.' },
     { label: 'AEO / SEO / GEO & Prompt Engineering', href: '#contact', icon: 'seo', description: 'Search/answer optimization and prompt design for visibility and AI workflows.', usage: 'Execution standard: SEO/AEO/GEO thinking and prompt engineering to improve discoverability and AI output quality.', proof: 'Used in portfolio/content strategy and AI-assisted build workflows.' },
+    { label: 'Mentorship', href: '#contact', icon: 'mentorship', description: 'Guiding juniors and peers through builds, debugging, and career direction with clear feedback loops.', usage: 'Production use case: mentorship to help others ship faster — breaking down problems, reviewing work, and turning mistakes into repeatable lessons.', proof: 'Applied in peer learning, collaboration builds, and guiding others through portfolio and project execution.' },
+    { label: 'Guide', href: '#contact', icon: 'guide', description: 'Step-by-step guidance and playbooks that turn complex builds into clear, repeatable systems.', usage: 'Execution standard: creating practical guides that document workflows, decisions, and next steps so others can follow and execute independently.', proof: 'Used in documenting build workflows, onboarding peers, and making complex processes easy to follow.' },
   ]},
 ];
 
